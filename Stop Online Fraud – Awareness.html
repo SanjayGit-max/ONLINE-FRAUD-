@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stop Online Fraud – Awareness</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#f3f5fb;--card:rgba(255,255,255,.75);--tx:#101828;--mut:#56627a;--bd:rgba(16,24,40,.1);--a1:#e11d48;--a2:#0891b2;--ok:#059669;--glow:rgba(225,29,72,.25);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b16;--card:rgba(255,255,255,.05);--tx:#eef2ff;--mut:#9aa6c3;--bd:rgba(255,255,255,.1);--a1:#ff3b5c;--a2:#22d3ee;--ok:#34d399;--glow:rgba(255,59,92,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070b16;--card:rgba(255,255,255,.05);--tx:#eef2ff;--mut:#9aa6c3;--bd:rgba(255,255,255,.1);--a1:#ff3b5c;--a2:#22d3ee;--ok:#34d399;--glow:rgba(255,59,92,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.n{font-family:"Space Grotesk",system-ui,sans-serif}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;pointer-events:none;animation:fl 14s ease-in-out infinite alternate}
+.o1{width:380px;height:380px;background:var(--a1);top:-120px;left:-100px}
+.o2{width:340px;height:340px;background:var(--a2);bottom:-100px;right:-80px;animation-delay:-6s}
+@keyframes fl{to{transform:translate(60px,50px) scale(1.15)}}
+.w{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 16px 30px}
+.hero{text-align:center;padding:56px 0 30px}
+.shield{width:110px;height:110px;margin:0 auto 14px;filter:drop-shadow(0 0 22px var(--glow));animation:pu 2.6s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.07)}}
+.tag{display:inline-block;border:1px solid var(--bd);background:var(--card);backdrop-filter:blur(10px);font-size:12px;letter-spacing:.14em;padding:5px 14px;border-radius:99px;color:var(--a2);font-weight:500}
+h1{font-size:clamp(34px,8vw,64px);line-height:1.05;margin:16px 0 10px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:560px;margin:0 auto 18px}
+.msg{display:inline-block;background:var(--card);border:1px solid var(--bd);border-left:3px solid var(--a1);border-radius:12px;padding:10px 14px;font-size:14px;text-align:left;min-height:44px;max-width:100%}
+.msg b{color:var(--a1)}
+.cur{display:inline-block;width:2px;height:1em;background:var(--a1);margin-left:2px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.btn{display:inline-block;margin-top:20px;padding:12px 24px;border-radius:99px;background:linear-gradient(90deg,var(--a1),#ff7a45);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 28px var(--glow);font-family:"Space Grotesk",sans-serif}
+.tick{overflow:hidden;border-block:1px solid var(--bd);margin:26px -16px;padding:10px 0;background:var(--card)}
+.tr{display:flex;gap:40px;white-space:nowrap;width:max-content;animation:mq 26s linear infinite;font-size:13px;letter-spacing:.1em;color:var(--mut)}
+.tr b{color:var(--a1)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.st{text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 8px;backdrop-filter:blur(10px)}
+.st .n{font-size:clamp(24px,6vw,38px);font-weight:700;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st p{margin:0;font-size:12px;color:var(--mut)}
+h2{font-size:clamp(24px,5vw,34px);margin:50px 0 16px;letter-spacing:-.01em}
+h2::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--a1),var(--a2));margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;backdrop-filter:blur(12px);transition:transform .25s,box-shadow .25s,border-color .25s}
+.c:hover{transform:translateY(-5px);border-color:var(--a1);box-shadow:0 14px 34px var(--glow)}
+.c h3{margin:6px 0;font-size:18px}
+.c p{margin:0;font-size:14px;color:var(--mut)}
+.ic{font-size:32px;width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 25%,transparent),color-mix(in srgb,var(--a2) 25%,transparent))}
+.tl{position:relative;padding-left:26px;display:flex;flex-direction:column;gap:14px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--a1),var(--a2))}
+.sc{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;backdrop-filter:blur(10px)}
+.sc::before{content:"";position:absolute;left:-26px;top:16px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--a1);box-shadow:0 0 12px var(--glow)}
+.sc b{font-family:"Space Grotesk",sans-serif;color:var(--a2);font-size:13px;letter-spacing:.08em}
+.sc p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.sc strong{color:var(--tx)}
+.q{margin-bottom:18px}
+.q p{color:var(--tx);font-weight:500;margin:0 0 6px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;cursor:pointer;transition:.2s}
+.q button:hover:not(:disabled){border-color:var(--a2);transform:translateX(4px)}
+.q button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent)}
+.q button.no{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 20%,transparent)}
+.q small{color:var(--mut)}
+.vid{text-align:center}
+.vid input{max-width:100%;color:var(--mut)}
+video{width:100%;max-height:420px;border-radius:14px;background:#000;display:none;margin-top:12px}
+.dd ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}
+.dd li{margin:6px 0}
+.help{margin-top:50px;text-align:center;border-radius:24px;padding:34px 18px;background:linear-gradient(135deg,var(--a1),#ff7a45);color:#fff;box-shadow:0 20px 60px var(--glow);position:relative;overflow:hidden}
+.help::after{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.15)}
+.help .n{font-size:clamp(60px,18vw,110px);font-weight:700;line-height:1;animation:pu 1.8s ease-in-out infinite}
+.help p{margin:6px 0;opacity:.95}
+.ft{text-align:center;color:var(--mut);font-size:13px;padding:26px 0 10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="w">
+
+<section class="hero">
+<svg class="shield" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M50 6 L88 20 V48 C88 72 72 88 50 95 C28 88 12 72 12 48 V20 Z" fill="none" stroke="url(#g)" stroke-width="5" stroke-linejoin="round"/><path d="M33 50 L45 62 L68 38" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span class="tag">AI AWARENESS • 3 MIN VIDEO</span>
+<h1>Online Fraud:<br><span>Pause. Verify. Report.</span></h1>
+<p class="sub">Oru OTP, oru link, oru phone call — unga savings ellam second la poidum. Fraud ah identify panni, thadukka kathukkalam.</p>
+<div class="msg" id="msg"><b>⚠ SMS:</b> <span id="ty"></span><span class="cur"></span></div><br>
+<a class="btn" href="#quiz">Test Yourself →</a>
+</section>
+
+<div class="tick"><div class="tr" id="tr"></div></div>
+
+<div class="stats rv">
+<div class="st"><div class="n">1930</div><p>Cyber Helpline</p></div>
+<div class="st"><div class="n">0</div><p>OTP to share</p></div>
+<div class="st"><div class="n">1 min</div><p>Golden hour</p></div>
+</div>
+
+<h2 class="rv">Common Online Frauds</h2>
+<div class="grid">
+<div class="c rv"><div class="ic">📱</div><h3>OTP / Call Fraud</h3><p>“Bank officer” nu sollitu OTP, PIN, CVV kekkuvaanga. Bank ethuvum phone la kekkaadhu.</p></div>
+<div class="c rv"><div class="ic">🔗</div><h3>Phishing Links</h3><p>“KYC update pannunga, illana account block” SMS. Fake link la details type panna theft.</p></div>
+<div class="c rv"><div class="ic">💸</div><h3>UPI / QR Scam</h3><p>Paisa receive panna QR scan pannanum nu sollaraanga. QR scan = paisa poguthu, varaadhu.</p></div>
+<div class="c rv"><div class="ic">💼</div><h3>Fake Job Offers</h3><p>Registration fee kudutha job tharom nu WhatsApp message. Real company fee kekkaadhu.</p></div>
+<div class="c rv"><div class="ic">🎁</div><h3>Lottery / Prize</h3><p>“Neenga 25 lakh jeychirukeenga!” — participate pannaathadhuku prize varaadhu.</p></div>
+<div class="c rv"><div class="ic">📞</div><h3>Digital Arrest</h3><p>Police / CBI nu video call la bayamuruthuvaanga. Digital arrest nu onnum illa.</p></div>
+</div>
+
+<h2 class="rv" id="quizh">Fraud or Safe?</h2>
+<div class="c rv" id="quiz" style="transform:none"></div>
+
+<h2 class="rv">3-Minute Video Plan</h2>
+<div class="tl">
+<div class="sc rv"><b>0:00 – 0:20 • HOOK</b><p><strong>Phone ring.</strong> “Sir, ungal bank account block aagapogudhu…” Screen la balance kuraiyuthu.</p></div>
+<div class="sc rv"><b>0:20 – 1:00 • PROBLEM</b><p><strong>Real stories:</strong> OTP, fake job, QR scam — 3 quick animated scenes.</p></div>
+<div class="sc rv"><b>1:00 – 1:50 • THE TRICK</b><p><strong>Bayam, aasai, avasaram</strong> — scammers use pannum 3 tricks.</p></div>
+<div class="sc rv"><b>1:50 – 2:30 • PROTECT</b><p><strong>OTP share vendaam • Link click vendaam • Verify first • 1930 call.</strong></p></div>
+<div class="sc rv"><b>2:30 – 3:00 • ACTION</b><p><strong>“Pause. Verify. Report.”</strong> Family ku share pannunga. End screen la 1930.</p></div>
+</div>
+
+<h2 class="rv">Unga Video Preview</h2>
+<div class="c vid rv" style="transform:none">
+<p>Video file select pannunga (unga device la mattum play aagum)</p>
+<input type="file" id="f" accept="video/*">
+<video id="v" controls playsinline></video>
+</div>
+
+<h2 class="rv">Do &amp; Don’t</h2>
+<div class="grid dd">
+<div class="c rv"><h3 style="color:var(--ok)">✅ Do</h3><ul><li>Official app / website mattum use pannunga</li><li>Doubt na call cut panni bank ku neengale call pannunga</li><li>Two-step verification on pannunga</li><li>Fraud nadanthaal udane 1930 call pannunga</li></ul></div>
+<div class="c rv"><h3 style="color:var(--a1)">❌ Don’t</h3><ul><li>OTP, PIN, CVV yarukum solla vendaam</li><li>Theriyaadha link / APK install pannaadheenga</li><li>AnyDesk mathiri remote apps allow pannaadheenga</li><li>Bayathula udane paisa anuppaadheenga</li></ul></div>
+</div>
+
+<div class="help rv">
+<p>Fraud nadanthaal — udane report pannunga</p>
+<div class="n">1930</div>
+<p>National Cyber Crime Helpline • cybercrime.gov.in</p>
+</div>
+<div class="ft">Share this with your family &amp; friends 🛡️ Awareness is the best protection.</div>
+</div>
+
+<script>
+var M=["KYC update pannala. OTP sollunga illana account block aagum!","Congrats! Neenga ₹25,00,000 jeychirukeenga. Link click pannunga.","Work from home job. Registration fee ₹2000 kattunga.","CBI officer pesuren. Neenga digital arrest la irukkeenga."];
+var mi=0,ci=0,del=false,ty=document.getElementById("ty");
+function tick(){var s=M[mi];
+if(!del){ci++;ty.textContent=s.slice(0,ci);if(ci===s.length){del=true;return setTimeout(tick,1800)}return setTimeout(tick,45)}
+ci-=2;if(ci<=0){ci=0;del=false;mi=(mi+1)%M.length}ty.textContent=s.slice(0,Math.max(ci,0));setTimeout(tick,18)}
+tick();
+var T=["NEVER SHARE OTP","<b>●</b> VERIFY BEFORE YOU PAY","<b>●</b> BANK NEVER ASKS PIN","<b>●</b> THINK BEFORE YOU CLICK","<b>●</b> CALL 1930"];
+var h="";for(var k=0;k<4;k++)T.forEach(function(x){h+="<span>"+x+"</span>"});
+document.getElementById("tr").innerHTML=h;
+var Q=[
+{t:"“Sir, KYC update pannala, OTP sollunga, illana account block.”",a:0,e:"Bank OTP phone la kekkaadhu."},
+{t:"Bank official app la neengale login panni balance check panreenga.",a:1,e:"Official app safe."},
+{t:"“Registration fee ₹2000 kattunga, work from home job confirm.”",a:0,e:"Real jobs fee kekkaadhu."},
+{t:"“Paisa receive panna intha QR scan pannunga.”",a:0,e:"QR scan panna paisa poguthu."}];
+var box=document.getElementById("quiz");
+Q.forEach(function(q){
+var d=document.createElement("div");d.className="q";
+var p=document.createElement("p");p.textContent=q.t;d.appendChild(p);
+var m=document.createElement("small");
+["Fraud","Safe"].forEach(function(x,i){
+var b=document.createElement("button");b.textContent=x;
+b.onclick=function(){var bs=d.querySelectorAll("button");
+bs.forEach(function(z){z.disabled=true});
+b.className=(i===q.a)?"ok":"no";bs[q.a].className="ok";
+m.textContent=(i===q.a?"✔ Correct! ":"✖ Illa. ")+q.e};
+d.appendChild(b)});
+d.appendChild(m);box.appendChild(d)});
+document.getElementById("f").onchange=function(e){var f=e.target.files[0];if(!f)return;
+var v=document.getElementById("v");v.src=URL.createObjectURL(f);v.style.display="block"};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el,i){el.style.transitionDelay=(i%3)*80+"ms";io.observe(el)});
+</script>
+</body>
+</html>
